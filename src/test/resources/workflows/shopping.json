@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Order checkout happy path",
+    "steps": [
+      { "flow": "login" },
+      { "flow": "addProducts", "args": { "items": ["sauce-labs-backpack", "sauce-labs-bike-light"] } },
+      { "flow": "openCart" },
+      { "flow": "completeOrder" }
+    ],
+    "expect": { "selector": ".complete-header", "text": "Thank you for your order" }
+  },
+  {
+    "name": "Remove item leaves one in cart",
+    "steps": [
+      { "flow": "login" },
+      { "flow": "addProducts", "args": { "items": ["sauce-labs-backpack", "sauce-labs-bike-light"] } },
+      { "flow": "removeProducts", "args": { "items": ["sauce-labs-backpack"] } },
+      { "flow": "openCart" }
+    ],
+    "expect": { "selector": ".cart_item", "count": 1 }
+  },
+  {
+    "name": "Sort price low to high",
+    "steps": [ { "flow": "login" }, { "flow": "sortBy", "args": { "option": "Price (low to high)" } } ],
+    "expect": { "selector": ".inventory_item:first-child .inventory_item_price", "text": "$7.99" }
+  },
+  {
+    "name": "Logout returns to login",
+    "steps": [ { "flow": "login" }, { "flow": "logout" } ],
+    "expect": { "selector": "#login-button", "count": 1 }
+  }
+]
